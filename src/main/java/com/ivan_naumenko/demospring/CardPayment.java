@@ -1,9 +1,9 @@
 package com.ivan_naumenko.demospring;
 
-import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
-@Primary
+@Profile("prod")
 @Service
 public class CardPayment implements PaymentService {
     @Override

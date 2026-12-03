@@ -1,0 +1,6 @@
+server:
+  port: 8081
+
+payment:
+  amount: 100
+  currency: "RUB"
