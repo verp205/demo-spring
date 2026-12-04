@@ -5,5 +5,3 @@ spring:
   profiles:
     active:
       - prod
-
-debug: true

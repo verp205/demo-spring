@@ -1,5 +1,6 @@
 package com.ivan_naumenko.demospring;
 
+import com.ivan_naumenko.demospring.aspect.LogExecutionTime;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import org.springframework.stereotype.Service;
@@ -22,7 +23,12 @@ public class OrderService {
         System.out.println("PreDestroy");
     }
 
+    @LogExecutionTime
     public void processOrder(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Сумма должна быть положительной");
+        }
+
         paymentService.pay(amount);
     }
 }

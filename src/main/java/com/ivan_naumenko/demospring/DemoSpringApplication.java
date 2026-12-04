@@ -1,5 +1,6 @@
 package com.ivan_naumenko.demospring;
 
+import org.springframework.aop.support.AopUtils;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -17,6 +18,10 @@ public class DemoSpringApplication {
     @Bean
     public CommandLineRunner runner(OrderService orderService,
                                     PaymentProperties properties) {
+
+        System.out.println("Is AOP Proxy: " + AopUtils.isAopProxy(orderService));
+        System.out.println("Is CGLIB Proxy: " + AopUtils.isCglibProxy(orderService));
+
         return args -> orderService.processOrder(properties.amount());
     }
 

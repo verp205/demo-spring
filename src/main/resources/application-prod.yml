@@ -2,5 +2,5 @@ server:
   port: 8080
 
 payment:
-  amount: 1500
+  amount: -1500
   currency: "RUB"
