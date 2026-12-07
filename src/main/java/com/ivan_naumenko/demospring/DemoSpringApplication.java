@@ -22,7 +22,15 @@ public class DemoSpringApplication {
         System.out.println("Is AOP Proxy: " + AopUtils.isAopProxy(orderService));
         System.out.println("Is CGLIB Proxy: " + AopUtils.isCglibProxy(orderService));
 
-        return args -> orderService.processOrder(properties.amount());
+        return args -> {
+            orderService.processOrder(1500);
+
+            try {
+                orderService.processOrder(-1500);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Исключение перехвачено");
+            }
+        };
     }
 
 }
