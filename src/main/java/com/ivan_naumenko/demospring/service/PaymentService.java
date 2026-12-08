@@ -1,5 +1,5 @@
 package com.ivan_naumenko.demospring.service;
 
 public interface PaymentService {
-    void pay(int amount);
+    void pay(long amount);
 }

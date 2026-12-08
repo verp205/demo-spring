@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class CardPayment implements PaymentService {
     @Override
-    public void pay(int amount) {
+    public void pay(long amount) {
         System.out.println("оплата картой: " + amount);
     }
 }
