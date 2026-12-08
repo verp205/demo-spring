@@ -27,7 +27,7 @@ public class LoggingAspect {
         }
     }
 
-    @Before("execution(* com.ivan_naumenko.demospring.OrderService.processOrder(..))")
+    @Before("execution(* com.ivan_naumenko.demospring.service.OrderService.processOrder(..))")
     public void logBefore(JoinPoint joinPoint) {
 
         System.out.println(
@@ -38,12 +38,12 @@ public class LoggingAspect {
         System.out.println("Аргументы: " + Arrays.toString(joinPoint.getArgs()));
     }
 
-    @AfterReturning("execution(* com.ivan_naumenko.demospring.OrderService.processOrder(..))")
+    @AfterReturning("execution(* com.ivan_naumenko.demospring.service.OrderService.processOrder(..))")
     public void logAfterReturning() {
         System.out.println("Заказ успешно обработан");
     }
 
-    @AfterThrowing(pointcut = "execution(* com.ivan_naumenko.demospring.OrderService.processOrder(..))",
+    @AfterThrowing(pointcut = "execution(* com.ivan_naumenko.demospring.service.OrderService.processOrder(..))",
             throwing = "exception")
     public void logAfterThrowing(Throwable exception) {
         System.out.println("Ошибка: " + exception.getMessage());

@@ -1,4 +1,4 @@
-package com.ivan_naumenko.demospring;
+package com.ivan_naumenko.demospring.service;
 
 public interface PaymentService {
     void pay(int amount);
