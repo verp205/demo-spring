@@ -2,7 +2,6 @@ package com.ivan_naumenko.demospring.controller;
 
 import com.ivan_naumenko.demospring.dto.CreateOrderRequest;
 import com.ivan_naumenko.demospring.dto.OrderResponse;
-import com.ivan_naumenko.demospring.model.Order;
 import com.ivan_naumenko.demospring.service.OrderService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -25,7 +24,7 @@ public class OrderController {
     }
 
     @GetMapping
-    public List<Order> getAllOrders() {
+    public List<OrderResponse> getAllOrders() {
         return orderService.getAllOrders();
     }
 
@@ -35,6 +34,7 @@ public class OrderController {
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         orderService.deleteOrder(id);
     }
